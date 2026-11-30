@@ -7,6 +7,10 @@ const RAILRAT_URL = "https://railrat-pretty-view.pages.dev";
 // team-scoped pattern as ScoreMate, but the real alias is whatever Vercel
 // assigns on first deploy.
 const DAILY_GAMES_URL = "https://daily-games-hub-ronanprughs-projects.vercel.app";
+// The project's public production alias. (The team-scoped
+// study-ronanprughs-projects alias sits behind Vercel Authentication, so a
+// server-side rewrite to it would get a login redirect.)
+const STUDY_URL = "https://study-ivory-two.vercel.app";
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -49,6 +53,16 @@ const nextConfig: NextConfig = {
       {
         source: "/games/:path*",
         destination: `${DAILY_GAMES_URL}/games/:path*`,
+      },
+      // Study (flashcards) — Next.js app with basePath "/study"; its session
+      // cookie is scoped to /study, and server actions POST to prefixed paths.
+      {
+        source: "/study",
+        destination: `${STUDY_URL}/study`,
+      },
+      {
+        source: "/study/:path*",
+        destination: `${STUDY_URL}/study/:path*`,
       },
       // RailRat Pretty View — Vite PWA on Cloudflare Pages
       {
