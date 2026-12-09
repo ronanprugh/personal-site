@@ -11,6 +11,9 @@ const DAILY_GAMES_URL = "https://daily-games-hub-ronanprughs-projects.vercel.app
 // study-ronanprughs-projects alias sits behind Vercel Authentication, so a
 // server-side rewrite to it would get a login redirect.)
 const STUDY_URL = "https://study-ivory-two.vercel.app";
+// Chillion's public production domain (the team-scoped alias is behind
+// Vercel Authentication, same as Study).
+const CHILLION_URL = "https://chillion.vercel.app";
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -63,6 +66,17 @@ const nextConfig: NextConfig = {
       {
         source: "/study/:path*",
         destination: `${STUDY_URL}/study/:path*`,
+      },
+      // Chillion (Chicago trivia) — Next.js app with basePath "/chillion".
+      // Its Auth.js routes live at /chillion/api/auth and its cookies are
+      // scoped to /chillion, so it doesn't touch ScoreMate's root /api/auth.
+      {
+        source: "/chillion",
+        destination: `${CHILLION_URL}/chillion`,
+      },
+      {
+        source: "/chillion/:path*",
+        destination: `${CHILLION_URL}/chillion/:path*`,
       },
       // RailRat Pretty View — Vite PWA on Cloudflare Pages
       {
